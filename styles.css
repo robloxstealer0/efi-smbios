@@ -82,7 +82,7 @@ a { color: inherit; }
 }
 h1 {
   font-family: "Unbounded", sans-serif;
-  font-weight: 800; font-size: clamp(56px, 10vw, 108px);
+  font-weight: 800; font-size: clamp(44px, 9vw, 88px);
   line-height: .9; letter-spacing: -0.03em;
 }
 h1 em { font-style: normal; color: var(--teal); }

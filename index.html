@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>efi-smbios — EFI SMBIOS Spoofer, гайд под Windows</title>
-  <link rel="canonical" href="https://robloxstealer0.github.io/efi-smbios/" />
-  <meta name="description" content="Гайд: поставить SmbiosSpooferV3 на Windows, прописать запись в прошивке и проверить подмену UUID." />
+  <title>underrated — гайд под Windows</title>
+  <link rel="canonical" href="https://robloxstealer0.github.io/underrated/" />
+  <meta name="description" content="underrated: гайд под Windows — установка, запись в прошивке и проверка UUID." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="logo" href="#top">efi<span>-</span>smbios</a>
+    <a class="logo" href="#top">under<span>rated</span></a>
     <nav>
       <a href="#how">как работает</a>
       <a href="#steps">установка</a>
@@ -25,8 +25,8 @@
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-inner">
-        <p class="kicker"><i></i> robloxstealer0.github.io/efi-smbios</p>
-        <h1>EFI<br><em>SMBIOS</em><br>SPOOFER</h1>
+        <p class="kicker"><i></i> robloxstealer0.github.io/underrated</p>
+        <h1>EFI<br><em>UNDERRATED</em></h1>
         <p class="lead">От нуля до проверки на Windows. Без сборки из исходников — готовый .efi, правильная запись в прошивке и тест через клавишу R.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#slides">смотреть карусель</a>
@@ -72,7 +72,7 @@
       </div>
       <div class="flow">
         <article><span>01</span><h3>Power On</h3><p>включается UEFI</p></article>
-        <article><span>02</span><h3>Spoofer</h3><p>патчит SMBIOS в RAM</p></article>
+        <article><span>02</span><h3>underrated</h3><p>патчит ID в RAM</p></article>
         <article><span>03</span><h3>Windows</h3><p>видит уже новые ID</p></article>
       </div>
       <div class="id-grid">
@@ -134,9 +134,9 @@ copy ...\SmbiosSpooferV3.efi S:\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</pre>
       <article class="step">
         <header><span>03</span><h3>Запись загрузки</h3></header>
         <p>cmd <strong>от администратора</strong>. GUID берёте из ответа первой команды. Не жмите /copy несколько раз.</p>
-        <div class="cmd" data-copy='bcdedit /copy {bootmgr} /d "SMBIOS Spoofer"'>
+        <div class="cmd" data-copy='bcdedit /copy {bootmgr} /d "underrated"'>
           <button type="button">копировать</button>
-          <pre>bcdedit /copy {bootmgr} /d "SMBIOS Spoofer"</pre>
+          <pre>bcdedit /copy {bootmgr} /d "underrated"</pre>
         </div>
         <div class="cmd" data-copy="bcdedit /set {ВАШ-GUID} device partition=S:
 bcdedit /set {ВАШ-GUID} path \EFI\SmbiosSpoofer\SmbiosSpooferV2.efi">
@@ -150,7 +150,7 @@ bcdedit /set {ВАШ-GUID} path \EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</pre>
         <header><span>04</span><h3>Порядок в прошивке</h3></header>
         <p>Главный подвох. Прошивка грузится из NVRAM, не из меню Windows. Если спуфер последний — он никогда не стартует.</p>
         <ol class="order">
-          <li class="first"><strong>1 · SMBIOS Spoofer</strong><code>\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</code></li>
+          <li class="first"><strong>1 · underrated</strong><code>\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</code></li>
           <li><strong>2 · Windows Boot Manager</strong><code>\EFI\MICROSOFT\BOOT\BOOTMGFW.EFI</code></li>
         </ol>
         <div class="cmd amber" data-copy="bcdedit /set {fwbootmgr} displayorder {ВАШ-GUID} {bootmgr}">
@@ -206,7 +206,7 @@ bcdedit /set {ВАШ-GUID} path \EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</pre>
           <p><code>bcdedit /enum firmware</code> — спуфер должен быть первым в {fwbootmgr}.</p>
         </details>
         <details>
-          <summary>четыре «SMBIOS Spoofer»</summary>
+          <summary>четыре «underrated»</summary>
           <p>Лишние /copy. Живой только тот, чей path ведёт на .efi спуфера. Остальные с BOOTMGFW.EFI удалите.</p>
         </details>
         <details>
@@ -231,7 +231,7 @@ bcdedit /set {fwbootmgr} displayorder {bootmgr} /addfirst</pre>
   </main>
 
   <footer>
-    <p>efi-smbios · гайд под Windows · <a href="https://github.com/robloxstealer0/efi-smbios">github.com/robloxstealer0/efi-smbios</a></p>
+    <p>underrated · гайд под Windows · <a href="https://github.com/robloxstealer0/underrated">github.com/robloxstealer0/underrated</a></p>
     <p class="disc">Софт заявлен как образовательный. Подмена ID может нарушать правила сервисов. Правки только в RAM, не в прошивке — ответственность за применение на вас.</p>
   </footer>
 

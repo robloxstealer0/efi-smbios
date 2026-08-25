@@ -1,5 +1,5 @@
-# efi-smbios
+# underrated
 
-Гайд по EFI SMBIOS Spoofer под Windows.
+Гайд под Windows.
 
-**Сайт:** https://robloxstealer0.github.io/efi-smbios/
+**Сайт:** https://robloxstealer0.github.io/underrated/
