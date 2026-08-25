@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>efi-smbios — EFI SMBIOS Spoofer, гайд под Windows</title>
+  <link rel="canonical" href="https://robloxstealer0.github.io/efi-smbios/" />
+  <meta name="description" content="Гайд: поставить SmbiosSpooferV3 на Windows, прописать запись в прошивке и проверить подмену UUID." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top">efi<span>-</span>smbios</a>
+    <nav>
+      <a href="#how">как работает</a>
+      <a href="#steps">установка</a>
+      <a href="#check">проверка</a>
+      <a href="#faq">если сломалось</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-inner">
+        <p class="kicker"><i></i> robloxstealer0.github.io/efi-smbios</p>
+        <h1>EFI<br><em>SMBIOS</em><br>SPOOFER</h1>
+        <p class="lead">От нуля до проверки на Windows. Без сборки из исходников — готовый .efi, правильная запись в прошивке и тест через клавишу R.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#slides">смотреть карусель</a>
+          <a class="btn ghost" href="#steps">к установке</a>
+        </div>
+        <ul class="chips">
+          <li>AMI / UEFI</li>
+          <li>готовый .efi</li>
+          <li>bcdedit</li>
+          <li>Secure Boot OFF</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="slides" class="slides-sec">
+      <div class="sec-head">
+        <p class="kicker"><i></i> 09 кадров</p>
+        <h2>карусель</h2>
+        <p>Тяни в сторону или листай точками. Те же слайды, что для поста — здесь их можно листать на сайте.</p>
+      </div>
+      <div class="rail-wrap">
+        <button class="rail-btn prev" type="button" aria-label="назад">←</button>
+        <div class="rail" id="rail">
+          <figure><img src="slides/01.jpg" alt="Обложка" /><figcaption>01 · обложка</figcaption></figure>
+          <figure><img src="slides/02.jpg" alt="Как работает" /><figcaption>02 · как работает</figcaption></figure>
+          <figure><img src="slides/03.jpg" alt="BIOS" /><figcaption>03 · BIOS</figcaption></figure>
+          <figure><img src="slides/04.jpg" alt="Файл" /><figcaption>04 · файл</figcaption></figure>
+          <figure><img src="slides/05.jpg" alt="Запись" /><figcaption>05 · запись</figcaption></figure>
+          <figure><img src="slides/06.jpg" alt="Порядок" /><figcaption>06 · порядок</figcaption></figure>
+          <figure><img src="slides/07.jpg" alt="Проверка" /><figcaption>07 · проверка</figcaption></figure>
+          <figure><img src="slides/08.jpg" alt="Сломалось" /><figcaption>08 · сломалось</figcaption></figure>
+          <figure><img src="slides/09.jpg" alt="Откат" /><figcaption>09 · откат</figcaption></figure>
+        </div>
+        <button class="rail-btn next" type="button" aria-label="вперёд">→</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section id="how" class="block">
+      <div class="sec-head">
+        <p class="kicker"><i></i> суть</p>
+        <h2>как это работает</h2>
+      </div>
+      <div class="flow">
+        <article><span>01</span><h3>Power On</h3><p>включается UEFI</p></article>
+        <article><span>02</span><h3>Spoofer</h3><p>патчит SMBIOS в RAM</p></article>
+        <article><span>03</span><h3>Windows</h3><p>видит уже новые ID</p></article>
+      </div>
+      <div class="id-grid">
+        <div class="id-row"><b>UUID системы</b><em class="on">всегда</em></div>
+        <div class="id-row"><b>серийник системы / платы / CPU</b><em class="on">вкл</em></div>
+        <div class="id-row"><b>BIOS-серийник и модель платы</b><em>выкл</em></div>
+      </div>
+      <p class="note">Сама подмена всегда идёт в памяти. NVRAM и файл <code>\EFI\SmbiosSpoofer\uuid.dat</code> нужны только чтобы одни и те же значения переживали перезагрузку.</p>
+    </section>
+
+    <section id="steps" class="block">
+      <div class="sec-head">
+        <p class="kicker"><i></i> установка</p>
+        <h2>пять шагов</h2>
+      </div>
+
+      <article class="step">
+        <header><span>01</span><h3>BIOS</h3></header>
+        <div class="cards-2">
+          <div class="mini"><h4>Secure Boot</h4><p>Disabled — иначе .efi не стартует</p><b class="warn">DISABLED</b></div>
+          <div class="mini"><h4>CSM / Legacy</h4><p>нужен чистый UEFI</p><b class="warn">DISABLED</b></div>
+          <div class="mini"><h4>Fast Boot</h4><p>проще поймать клавишу R</p><b class="warn">DISABLED</b></div>
+          <div class="mini"><h4>TPM</h4><p>трогать только если глючит</p><b>можно оставить</b></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <header><span>02</span><h3>Файл на ESP</h3></header>
+        <p>Релизы → <strong>SmbiosSpooferV3.efi</strong>. Windows часто кладёт его в <code>AppData\Local\Temp</code> или «Загрузки», не в C:\Temp.</p>
+        <div class="cmd" data-copy="dir /s /b C:\Users\%USERNAME%\*.efi">
+          <button type="button">копировать</button>
+          <pre>dir /s /b C:\Users\%USERNAME%\*.efi</pre>
+        </div>
+        <div class="cmd" data-copy="diskpart
+list disk
+sel disk 0
+list partition
+sel partition 1
+assign letter=S
+exit">
+          <button type="button">копировать</button>
+          <pre>diskpart
+list disk
+sel disk 0
+list partition
+sel partition 1
+assign letter=S
+exit</pre>
+        </div>
+        <div class="cmd" data-copy="mkdir S:\EFI\SmbiosSpoofer
+copy C:\Users\ВАШ_ЮЗЕР\AppData\Local\Temp\SmbiosSpooferV3.efi S:\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi">
+          <button type="button">копировать</button>
+          <pre>mkdir S:\EFI\SmbiosSpoofer
+copy ...\SmbiosSpooferV3.efi S:\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</pre>
+        </div>
+        <p class="hint">Буква S: временная. После ребута пропадёт — прошивке всё равно.</p>
+      </article>
+
+      <article class="step">
+        <header><span>03</span><h3>Запись загрузки</h3></header>
+        <p>cmd <strong>от администратора</strong>. GUID берёте из ответа первой команды. Не жмите /copy несколько раз.</p>
+        <div class="cmd" data-copy='bcdedit /copy {bootmgr} /d "SMBIOS Spoofer"'>
+          <button type="button">копировать</button>
+          <pre>bcdedit /copy {bootmgr} /d "SMBIOS Spoofer"</pre>
+        </div>
+        <div class="cmd" data-copy="bcdedit /set {ВАШ-GUID} device partition=S:
+bcdedit /set {ВАШ-GUID} path \EFI\SmbiosSpoofer\SmbiosSpooferV2.efi">
+          <button type="button">копировать</button>
+          <pre>bcdedit /set {ВАШ-GUID} device partition=S:
+bcdedit /set {ВАШ-GUID} path \EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</pre>
+        </div>
+      </article>
+
+      <article class="step trap">
+        <header><span>04</span><h3>Порядок в прошивке</h3></header>
+        <p>Главный подвох. Прошивка грузится из NVRAM, не из меню Windows. Если спуфер последний — он никогда не стартует.</p>
+        <ol class="order">
+          <li class="first"><strong>1 · SMBIOS Spoofer</strong><code>\EFI\SmbiosSpoofer\SmbiosSpooferV2.efi</code></li>
+          <li><strong>2 · Windows Boot Manager</strong><code>\EFI\MICROSOFT\BOOT\BOOTMGFW.EFI</code></li>
+        </ol>
+        <div class="cmd amber" data-copy="bcdedit /set {fwbootmgr} displayorder {ВАШ-GUID} {bootmgr}">
+          <button type="button">копировать</button>
+          <pre>bcdedit /set {fwbootmgr} displayorder {ВАШ-GUID} {bootmgr}</pre>
+        </div>
+        <p class="hint">Проверка: <code>bcdedit /enum firmware</code> — ровно две строки, спуфер первым.</p>
+      </article>
+
+      <article class="step">
+        <header><span>05</span><h3>Config.h</h3></header>
+        <p><strong>Не трогайте.</strong> Готовый .efi из Releases уже собран. Config.h влияет только при компиляции через EDK2.</p>
+      </article>
+    </section>
+
+    <section id="check" class="block">
+      <div class="sec-head">
+        <p class="kicker"><i></i> шаг 05</p>
+        <h2>проверка через R</h2>
+        <p>Если значения «до» не записали — этот тест всё равно покажет, сработала ли подмена.</p>
+      </div>
+      <div class="verify">
+        <article><i>A</i><div><h3>сейчас</h3><p>PowerShell → UUID и серийники. Это значение с подменой.</p></div></article>
+        <article><i>R</i><div><h3>ребут + R</h3><p>Тыкайте R сразу после логотипа. Спуфер пропустит подмену.</p></div></article>
+        <article><i>B</i><div><h3>снова PS</h3><p>Те же команды. Это заводские ID.</p></div></article>
+        <article><i>=</i><div><h3>сравнить</h3><p>A ≠ B — работает. A = B — спуфер не стартовал.</p></div></article>
+      </div>
+      <div class="cmd" data-copy='"UUID      : $((Get-CimInstance Win32_ComputerSystemProduct).UUID)"
+"System SN : $((Get-CimInstance Win32_ComputerSystemProduct).IdentifyingNumber)"
+"Board SN  : $((Get-CimInstance Win32_BaseBoard).SerialNumber)"
+"BIOS SN   : $((Get-CimInstance Win32_BIOS).SerialNumber)"'>
+        <button type="button">копировать</button>
+        <pre>"UUID      : $((Get-CimInstance Win32_ComputerSystemProduct).UUID)"
+"System SN : $((Get-CimInstance Win32_ComputerSystemProduct).IdentifyingNumber)"
+"Board SN  : $((Get-CimInstance Win32_BaseBoard).SerialNumber)"
+"BIOS SN   : $((Get-CimInstance Win32_BIOS).SerialNumber)"</pre>
+      </div>
+      <p class="hint">BIOS SN может совпасть — он выключен в дефолтном билде. После теста перезагрузитесь без R, чтобы вернуться к подмене.</p>
+    </section>
+
+    <section id="faq" class="block">
+      <div class="sec-head">
+        <p class="kicker"><i></i> аварии</p>
+        <h2>если сломалось</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>не удается найти путь</summary>
+          <p>Файл не в C:\Temp. Ищите через <code>dir /s /b C:\Users\%USERNAME%\*.efi</code>.</p>
+        </details>
+        <details>
+          <summary>ID не меняются</summary>
+          <p><code>bcdedit /enum firmware</code> — спуфер должен быть первым в {fwbootmgr}.</p>
+        </details>
+        <details>
+          <summary>четыре «SMBIOS Spoofer»</summary>
+          <p>Лишние /copy. Живой только тот, чей path ведёт на .efi спуфера. Остальные с BOOTMGFW.EFI удалите.</p>
+        </details>
+        <details>
+          <summary>Windows не поднялась</summary>
+          <p>F12 → Windows Boot Manager. Затем:</p>
+          <div class="cmd" data-copy="bcdedit /set {fwbootmgr} displayorder {bootmgr} /addfirst">
+            <button type="button">копировать</button>
+            <pre>bcdedit /set {fwbootmgr} displayorder {bootmgr} /addfirst</pre>
+          </div>
+        </details>
+        <details>
+          <summary>убрать спуфер совсем</summary>
+          <div class="cmd" data-copy="bcdedit /delete {GUID-спуфера}
+bcdedit /set {fwbootmgr} displayorder {bootmgr} /addfirst">
+            <button type="button">копировать</button>
+            <pre>bcdedit /delete {GUID-спуфера}
+bcdedit /set {fwbootmgr} displayorder {bootmgr} /addfirst</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>efi-smbios · гайд под Windows · <a href="https://github.com/robloxstealer0/efi-smbios">github.com/robloxstealer0/efi-smbios</a></p>
+    <p class="disc">Софт заявлен как образовательный. Подмена ID может нарушать правила сервисов. Правки только в RAM, не в прошивке — ответственность за применение на вас.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
