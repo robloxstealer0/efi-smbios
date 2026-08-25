@@ -1,2 +1,3 @@
 .DS_Store
 Thumbs.db
+deploy_after_auth.py
